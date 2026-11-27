@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lexwheel-core"
+version = "0.0.1"
+description = "Core term catalog for lexwheel: manual curation, time-based retirement, SQLite store."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Brian Dillon" }]
+dependencies = []
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Suadeo03/lexwheel"
+Source = "https://github.com/Suadeo03/lexwheel"
+Issues = "https://github.com/Suadeo03/lexwheel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lexwheel_core"]
