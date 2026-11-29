@@ -1,0 +1,23 @@
+acknowledge_defaults = false
+
+[lexwheel.store]
+url = "sqlite:///lexwheel.db"
+
+[lexwheel.bands]
+direct    = 0.75
+indicator = 0.40
+
+[lexwheel.retirement]
+inactivity_days      = 60
+declining_days       = 90
+decay_factor         = 0.75
+recovery_min_matches = 1
+
+[lexwheel.retention]
+match_events_days = 400
+
+[lexwheel.checks]
+deny_list = []
+
+[locks]
+keys = []

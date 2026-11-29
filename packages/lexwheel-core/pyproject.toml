@@ -4,16 +4,16 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lexwheel-core"
-version = "0.0.1"
+version = "0.1.0"
 description = "Core term catalog for lexwheel: manual curation, time-based retirement, SQLite store."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Brian Dillon" }]
-dependencies = []
+dependencies = ["pydantic>=2.6", "pyyaml>=6"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -31,3 +31,31 @@ Issues = "https://github.com/Suadeo03/lexwheel/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lexwheel_core"]
+
+[project.entry-points.pytest11]
+lexwheel_core = "lexwheel_core.pytest_plugin"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff", "mypy", "types-PyYAML"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-p pytester"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D"]
+ignore = ["D203", "D213", "D105", "D107", "D401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "E501", "E731", "E741"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src"]
